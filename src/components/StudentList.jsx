@@ -1,15 +1,17 @@
+import { useState } from 'react';
 import axios from 'axios';
 
 // PART 4 - Pass Props to Components
 function StudentList({ students, fetchStudents, setEditingStudent }) {
+  const [deletingId, setDeletingId] = useState(null);
+
   const handleDelete = async (id) => {
-    if (window.confirm('Are you sure you want to delete this student?')) {
-      try {
-        await axios.delete(`http://localhost:5000/api/students/${id}`);
-        fetchStudents();
-      } catch (error) {
-        console.error('Error deleting student:', error);
-      }
+    try {
+      await axios.delete(`http://localhost:5000/api/students/${id}`);
+      setDeletingId(null);
+      fetchStudents();
+    } catch (error) {
+      console.error('Error deleting student:', error);
     }
   };
 
@@ -36,19 +38,39 @@ function StudentList({ students, fetchStudents, setEditingStudent }) {
                 <td>{student.year}</td>
                 <td>{student.email}</td>
                 <td className="actions-cell">
-                  {/* PART 5 - Add Edit Button */}
-                  <button 
-                    className="btn btn-edit" 
-                    onClick={() => setEditingStudent(student)}
-                  >
-                    Edit
-                  </button>
-                  <button 
-                    className="btn btn-delete" 
-                    onClick={() => handleDelete(student._id)}
-                  >
-                    Delete
-                  </button>
+                  {deletingId === student._id ? (
+                    <div className="confirm-dialog">
+                      <span className="confirm-text">Delete?</span>
+                      <button 
+                        className="btn btn-confirm" 
+                        onClick={() => handleDelete(student._id)}
+                      >
+                        Yes
+                      </button>
+                      <button 
+                        className="btn btn-cancel" 
+                        onClick={() => setDeletingId(null)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      {/* PART 5 - Add Edit Button */}
+                      <button 
+                        className="btn btn-edit" 
+                        onClick={() => setEditingStudent(student)}
+                      >
+                        Edit
+                      </button>
+                      <button 
+                        className="btn btn-delete" 
+                        onClick={() => setDeletingId(student._id)}
+                      >
+                        Delete
+                      </button>
+                    </>
+                  )}
                 </td>
               </tr>
             ))}

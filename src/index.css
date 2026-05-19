@@ -200,6 +200,42 @@ section h2 {
   background-color: #fee2e2;
 }
 
+/* Confirm Dialog Styles */
+.confirm-dialog {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.confirm-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--danger-color);
+  margin-right: 0.25rem;
+}
+
+.btn-confirm {
+  background-color: var(--danger-color);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+}
+
+.btn-confirm:hover {
+  background-color: var(--danger-hover);
+}
+
+.btn-cancel {
+  background-color: #f1f5f9;
+  color: var(--text-main);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+}
+
+.btn-cancel:hover {
+  background-color: #e2e8f0;
+}
+
 /* Table Styles */
 .student-list {
   overflow-x: auto;
